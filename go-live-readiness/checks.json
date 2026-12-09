@@ -1,0 +1,8 @@
+[
+  {"key":"roster","check":"Validate staff roster","owner":"Migration lead","required":true,"evidence":"Corrected roster passed the pre-import check."},
+  {"key":"permissions","check":"Review staff access","owner":"Clinic administrator","required":true,"evidence":""},
+  {"key":"training","check":"Run a first-note rehearsal","owner":"Onboarding specialist","required":true,"evidence":"Clinic champion completed the fictional rehearsal."},
+  {"key":"rollback","check":"Confirm rollback and escalation","owner":"Implementation lead","required":true,"evidence":""},
+  {"key":"approval","check":"Record clinic lead approval","owner":"Clinic lead","required":true,"evidence":"","after":["roster","permissions","training","rollback"]},
+  {"key":"office-hours","check":"Schedule launch-week office hours","owner":"Customer success manager","required":false,"evidence":""}
+]
