@@ -11,6 +11,7 @@ The demos follow **Cedar Bridge Notes**, a fictional clinical documentation roll
 | [Bilingual support triage](support-triage/) | Switch from English to a Québec French ticket and edit the draft | Explain the priority rule and exercise agent judgment |
 | [Mental health intake drafts](mental-health-ai/) | Compare a policy-grounded draft with a case routed to staff | Explain local generation, citations, and human review |
 | [Clinic access review](security-access-review/) | Compare account grants before and after simulated corrections | Discuss least privilege and offboarding |
+| [Clinic go-live readiness](go-live-readiness/) | Resolve required evidence and export a handoff | Explain a go/no-go recommendation and its prerequisites |
 
 ## Run the portfolio
 
