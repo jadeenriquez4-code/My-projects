@@ -1,0 +1,8 @@
+[
+  {"title":"Canal Clinic · Team sign-in blocked", "locale":"en", "message":"Hi, our whole team is locked out. The login page says our accounts are inactive. We start seeing patients at 8 tomorrow. Can you help us check access before then?"},
+  {"title":"Clinique du Canal · Code de connexion", "locale":"fr", "message":"Bonjour, je ne reçois pas le code de connexion pour mon compte. Mes collègues peuvent se connecter. Est-ce que vous pouvez m’aider à vérifier mon accès?"},
+  {"title":"Maple Clinic · First-note walkthrough", "locale":"en", "message":"Could we book a training session for two new clinicians? They accepted their invites and would like to practise writing their first note before clinic on Thursday."},
+  {"title":"Clinique du Canal · Formation", "locale":"fr", "message":"Bonjour, deux nouvelles cliniciennes ont accepté leur invitation. Pourrait-on prévoir une courte formation pour leur montrer comment rédiger leur première note?"},
+  {"title":"Canal Clinic · Roster rejected", "locale":"en", "message":"Our staff roster import was rejected. The CSV report shows a duplicate ID on lines 2 and 5. The import is blocked. What should we verify before uploading again?"},
+  {"title":"Clinique du Canal · Date dans le fichier CSV", "locale":"fr", "message":"Bonjour, le rapport d’importation du fichier CSV signale une date d’entrée en fonction à la ligne 4. Quel format devons-nous utiliser avant de soumettre le fichier de nouveau?"}
+]

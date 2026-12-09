@@ -1,0 +1,6 @@
+row,field,issue,suggested_fix
+2,staff_id,Duplicate staff ID,Confirm the source ID or remove the repeated record.
+3,staff_id,Missing staff ID,Enter the ID from the source roster.
+4,start_date,Invalid start date,Confirm the date in the source roster and use YYYY-MM-DD.
+5,staff_id,Duplicate staff ID,Confirm the source ID or remove the repeated record.
+5,start_date,Invalid start date,Confirm the date in the source roster and use YYYY-MM-DD.

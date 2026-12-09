@@ -1,0 +1,7 @@
+[
+  {"id":"STAFF-01","role":"intake","active":true,"grants":["schedule.read","schedule.write"]},
+  {"id":"STAFF-02","role":"clinician","active":true,"grants":["schedule.read","notes.read","notes.write"]},
+  {"id":"STAFF-03","role":"support","active":true,"grants":["schedule.read","notes.read"]},
+  {"id":"STAFF-04","role":"clinician","active":false,"grants":["notes.read","notes.write"]},
+  {"id":"STAFF-05","role":"contractor","active":true,"grants":["schedule.read"]}
+]
