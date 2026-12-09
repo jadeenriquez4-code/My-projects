@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retainiq
+      POSTGRES_DB: retainiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdemo}
+    volumes:
+      - retainiq-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retainiq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://retainiq:${POSTGRES_PASSWORD:-localdemo}@postgres:5432/retainiq
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-RetainIQ-demo-2026}
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-0}
+      AI_PROVIDER: ${AI_PROVIDER:-demo}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      ALLOWED_HOSTS: api,localhost,127.0.0.1
+    ports:
+      - "127.0.0.1:${API_PORT:-8100}:8100"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8100/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  web:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_INTERNAL_URL: http://api:8100
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+volumes:
+  retainiq-db:

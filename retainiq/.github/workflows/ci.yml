@@ -1,0 +1,64 @@
+name: RetainIQ CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: retainiq
+          POSTGRES_PASSWORD: ci-local
+          POSTGRES_DB: retainiq_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U retainiq" --health-interval 5s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements.txt pip-audit playwright
+      - run: ruff check backend ml tests
+      - run: python -m ml.pipeline
+      - run: python -m pytest --cov=backend --cov-report=term-missing --cov-fail-under=80 -q
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://retainiq:ci-local@127.0.0.1:5432/retainiq_test
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint && npm run typecheck && npm run test && npm run build
+        working-directory: frontend
+      - run: python -m playwright install --with-deps chromium
+      - run: docker compose up --build --wait
+      - run: python tests/browser_flow.py
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --redact
+      - run: pipx run pip-audit -r requirements.txt
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: frontend
