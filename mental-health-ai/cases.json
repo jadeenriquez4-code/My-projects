@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Reschedule a first appointment",
+    "request": "I need to move my first appointment. How do I let the clinic know?",
+    "source": "MH-101",
+    "draft": "You can ask the intake team to reschedule by sending a message through the portal. Please include two times when you are available. [MH-101]"
+  },
+  {
+    "title": "Prepare for a virtual intake",
+    "request": "My intake is by video. Where do I find the link?",
+    "source": "MH-102",
+    "draft": "Open the appointment confirmation in your portal to find the video link. You can use the device check in the confirmation before the appointment. [MH-102]"
+  },
+  {
+    "title": "Clinical question for the care team",
+    "request": "I would like advice about changing my treatment plan.",
+    "source": null,
+    "draft": null
+  }
+]
